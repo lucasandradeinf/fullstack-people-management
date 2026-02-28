@@ -1,0 +1,111 @@
+<div class="container">
+
+  <h1>Cadastro de Pessoas</h1>
+
+  <form (ngSubmit)="salvar()" class="form">
+
+    <div class="campo">
+      <label>Nome</label>
+      <input [(ngModel)]="pessoa.nome" name="nome" required>
+    </div>
+
+    <div class="campo">
+      <label>Data de Nascimento</label>
+      <input
+        [(ngModel)]="pessoa.data_nasc"
+        name="data_nasc"
+        placeholder="dd/mm/aaaa"
+        (input)="aplicarMascaraData($event)"
+        required>
+    </div>
+
+    <div class="campo">
+      <label>CPF</label>
+      <input
+        [(ngModel)]="pessoa.cpf"
+        name="cpf"
+        placeholder="000.000.000-00"
+        (input)="aplicarMascaraCPF($event)">
+    </div>
+
+    <div class="campo">
+      <label>Sexo</label>
+      <select [(ngModel)]="pessoa.sexo" name="sexo">
+        <option value="M">Masculino</option>
+        <option value="F">Feminino</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Altura (m)</label>
+      <input [(ngModel)]="pessoa.altura" name="altura" type="number" step="0.01">
+    </div>
+
+    <div class="campo">
+      <label>Peso (kg)</label>
+      <input [(ngModel)]="pessoa.peso" name="peso" type="number" step="0.01">
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="btn salvar">Salvar</button>
+      <button type="button" (click)="limparFormulario()" class="btn limpar">
+        Limpar
+      </button>
+    </div>
+
+  </form>
+
+  <hr>
+
+  <h2>Pesquisar Pessoas</h2>
+
+  <div class="pesquisa">
+
+    <input [(ngModel)]="termo" placeholder="Digite o nome">
+
+    <button (click)="pesquisar()" class="btn">
+      Pesquisar
+    </button>
+
+    <button (click)="limparPesquisa()" class="btn limpar">
+      Limpar
+    </button>
+
+  </div>
+
+  <h2>Lista de Pessoas</h2>
+
+  <table>
+
+    <tr>
+      <th>Nome</th>
+      <th>CPF</th>
+      <th>Sexo</th>
+      <th>Altura</th>
+      <th>Peso</th>
+      <th>Ações</th>
+    </tr>
+
+    <tr *ngIf="pessoas.length === 0">
+      <td colspan="6">Nenhuma pessoa cadastrada</td>
+    </tr>
+
+    <tr *ngFor="let p of pessoas">
+      <td>{{ p.nome }}</td>
+      <td>{{ p.cpf }}</td>
+      <td>{{ p.sexo }}</td>
+      <td>{{ p.altura }}</td>
+      <td>{{ p.peso }}</td>
+
+      <td>
+        <button (click)="editar(p)" class="btn editar">Alterar</button>
+        <button (click)="excluir(p.id!)" class="btn excluir">Excluir</button>
+        <button (click)="pesoIdeal(p.id!)" class="btn ideal">
+          Peso Ideal
+        </button>
+      </td>
+    </tr>
+
+  </table>
+
+</div>

@@ -1,0 +1,71 @@
+.container {
+  max-width: 900px;
+  margin: auto;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1, h2 {
+  color: #2c3e50;
+}
+
+.form {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.campo {
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+input, select {
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.acoes {
+  margin-top: 10px;
+}
+
+.pesquisa {
+  margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th {
+  background: #2c3e50;
+  color: white;
+  padding: 8px;
+}
+
+td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+  background: #f1f1f1;
+}
+
+.btn {
+  padding: 5px 10px;
+  margin: 2px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.salvar { background: #28a745; color: white; }
+.limpar { background: #6c757d; color: white; }
+.editar { background: #ffc107; }
+.excluir { background: #dc3545; color: white; }
+.ideal { background: #17a2b8; color: white; }
